@@ -43,10 +43,29 @@ methods.
 mvn test
 ```
 
+To build the library artifacts:
+
+```bash
+mvn package
+```
+
+`mvn package` produces the ordinary library jar and sources jar under
+`target/`:
+
+- `target/miku-ms-office-core-<version>.jar`
+- `target/miku-ms-office-core-<version>-sources.jar`
+
+This repository intentionally does not produce an executable fat jar or
+distribution zip. `miku-ms-office-core-java` is a reusable core library without
+a CLI entrypoint; CLI packaging belongs to product-specific runtime
+repositories that depend on this core.
+
 ## Repository Notes
 
 `workplace/` is for local scratch checkouts and generated verification material.
 Only `workplace/.gitkeep` is tracked.
+
+Build outputs under `target/` are generated artifacts and are not tracked.
 
 Shared miku-soft references are linked from
 [`docs/miku-soft-reference.md`](docs/miku-soft-reference.md); they are not
@@ -55,6 +74,7 @@ copied into this repository.
 ## Documents
 
 - [docs/development-status.md](docs/development-status.md)
+- [docs/java-public-api-surface.md](docs/java-public-api-surface.md)
 - [docs/miku-soft-reference.md](docs/miku-soft-reference.md)
 - [docs/upstream-class-mapping.md](docs/upstream-class-mapping.md)
 - [docs/upstream-test-mapping.md](docs/upstream-test-mapping.md)
