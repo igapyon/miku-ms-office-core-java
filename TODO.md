@@ -25,6 +25,7 @@ Update this section while working. Do not rewrite unrelated TODO items.
 
 - [x] Inspect the upstream or sister `miku-ms-office-core` repository.
 - [x] Identify the Java layer ownership: core/runtime, CLI adapter, Maven packaging, tests, and docs.
+- [x] Set the Node version as the primary parity target for the Java companion.
 - [x] Create or update the Java/Maven project skeleton for `miku-ms-office-core-java`.
 - [x] Document repository operation and miku-soft reference notes.
 - [x] Run relevant build/tests and record verification.

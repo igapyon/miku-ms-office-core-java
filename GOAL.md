@@ -17,12 +17,12 @@ Read this before starting work, before deciding that work is complete, and whene
 
 ## Objective
 
-Create the Java version of `miku-ms-office-core` in this repository, following miku-soft conventions and preserving behavior parity with the upstream/core project where practical.
+Create the Java version of `miku-ms-office-core` in this repository, following miku-soft conventions and matching the Node version's structure and behavior as the primary target, while preserving behavior parity with the upstream/core project where practical.
 
 ## Done
 
 - The role and scope of `miku-ms-office-core-java` are documented.
-- The closest sister repository or upstream reference for `miku-ms-office-core` has been inspected.
+- The closest sister repository or upstream reference for `miku-ms-office-core` has been inspected, and the Node version is the primary parity reference.
 - A Java/Maven project structure is created or updated for the agreed Java runtime/core role.
 - README, TODO, decisions, and handoff notes reflect the current implementation state.
 - Relevant build or test commands pass, or any unrun verification is clearly recorded.
@@ -30,5 +30,6 @@ Create the Java version of `miku-ms-office-core` in this repository, following m
 ## Stop
 
 - The upstream `miku-ms-office-core` source or expected Java API scope cannot be identified.
+- The Node version and Java version cannot be aligned to the same public concepts without breaking the Java core/runtime boundary.
 - A design choice would create product semantics in the wrong layer instead of the Java core/runtime.
 - `TODO.md` の `Retry Log` に同じ原因の失敗が3回記録された
