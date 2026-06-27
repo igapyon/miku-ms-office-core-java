@@ -21,14 +21,13 @@ Keep it concise. Do not use this as a full work log or a replacement for `TODO.m
 - User wants the Java version of `miku-ms-office-core`.
 - Primary goal is to make the Java version match the Node version's structure and behavior as closely as practical.
 - Local upstream/sister repo `../miku-ms-office-core` was inspected on branch `devel-tiga0625vaj`.
-- Initial Java 8 Maven library structure has been added.
+- Initial Java 8 Maven library structure is in place.
 - Implemented low-level ZIP, OPC path, relationship, content type, Office package, XML helper, and diagnostic classes under `src/main/java/jp/igapyon/mikumsofficecore`.
 - Added focused JUnit tests under `src/test/java/jp/igapyon/mikumsofficecore`.
 - Added README and docs for miku-soft reference, development status, upstream class mapping, and upstream test mapping.
 
 ## Next Action
 
-- Review the initial Java API shape and decide whether to commit it.
 - Keep Node-version parity as the default tie-breaker for API and behavior decisions.
 - Add deeper parity tests against upstream fixtures after the API shape is accepted.
 
@@ -53,4 +52,4 @@ Keep it concise. Do not use this as a full work log or a replacement for `TODO.m
 
 ## Last Verification
 
-- `mvn test`: BUILD SUCCESS; 8 tests passed on 2026-06-27.
+- `mvn clean package`: BUILD SUCCESS; 21 source files and 1 test source file recompiled; 8 tests passed; jar built on 2026-06-28.
