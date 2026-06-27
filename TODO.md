@@ -29,8 +29,15 @@ Update this section while working. Do not rewrite unrelated TODO items.
 - [x] Create or update the Java/Maven project skeleton for `miku-ms-office-core-java`.
 - [x] Document repository operation and miku-soft reference notes.
 - [x] Run relevant build/tests and record verification.
-- [ ] Add byte-for-byte parity checks against upstream TypeScript fixtures when the Java API shape stabilizes.
-- [ ] Decide release asset and distribution policy for this Java core library.
+- [x] Add byte-for-byte parity checks against upstream TypeScript fixtures when the Java API shape stabilizes.
+- [x] Decide release asset and distribution policy for this Java core library.
+- [x] Expand `docs/upstream-test-mapping.md` to cover every current upstream Node test file.
+- [x] Add Java read-side proof-of-use tests for package parts, content types, media listing, relationship resolution, and relationship map conversion.
+- [x] Add Java tests that read real upstream Office fixtures: `word-headings-basic.docx`, `xlsx2md-basic-sample01.xlsx`, and `mikuproject-sample.xlsx`.
+- [x] Complete ZIP reproducibility parity coverage for deflated entries, UTF-8 name flags, and any byte-level differences from the Node runtime that should be preserved or documented.
+- [x] Decide and document the Java policy for Node async APIs such as `readZipPackageAsync` and `readOfficePackageAsync`.
+- [x] Add a Java public API surface snapshot or equivalent documentation so Node API changes can be compared against Java public classes and methods.
+- [x] Add Java proof-of-use tests for DOCX/XLSX package-building boundaries without introducing product-specific document conversion semantics into this core library.
 
 ### Blockers
 

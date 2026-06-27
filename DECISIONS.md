@@ -38,3 +38,19 @@ The user wants the Java version to be "basically the same" as the Node version. 
 
 影響:
 When the Java and Node versions diverge, prefer adjusting the Java side to match the Node concepts and behavior unless that would move product semantics into the wrong layer.
+
+## 2026-06-28: Package this repository as a core library, not a CLI distribution
+
+理由:
+`miku-ms-office-core` is low-level Office package plumbing and this Java companion has no CLI entrypoint. Sister Java CLI repositories use executable fat jars and distribution zips, but applying that packaging here would imply a user-facing runtime surface that this repository does not own.
+
+影響:
+`mvn package` produces the normal library jar and sources jar. Do not add Maven Shade or Assembly distribution zip packaging unless a real CLI or separate runtime surface is introduced later.
+
+## 2026-06-28: Keep Node async reader APIs as a documented Java policy difference
+
+理由:
+The Node runtime exposes async ZIP and Office package readers for browser and injected inflater paths. This Java core library reads local package bytes synchronously and has no separate async runtime boundary.
+
+影響:
+Do not add `CompletableFuture`-based async APIs to the core package model just to mirror TypeScript export names. If a future adapter needs async behavior, add it at the adapter boundary.

@@ -10,13 +10,17 @@ Initial Java setup is in place.
 - Office package helpers for content types, media parts, and relationships.
 - XML helper and diagnostic primitives.
 - Focused JUnit tests for the first Java API slice.
+- Byte-for-byte stored ZIP writer parity check against the upstream Node runtime fixture.
+- Maven package output policy for library jar and sources jar without CLI fat jar or distribution zip.
+- Read-side proof-of-use coverage for content types, media parts, relationship resolution, and relationship map conversion.
+- Real Office fixture package-read coverage for DOCX, miku-xlsx2md XLSX, and mikuproject XLSX fixtures.
+- ZIP reproducibility coverage for stored byte parity, deflated byte parity, UTF-8 flags, and roundtrip behavior.
+- DOCX-like and XLSX-like package shell proof-of-use tests that keep product-specific conversion semantics out of this core library.
+- Java public API surface snapshot in `docs/java-public-api-surface.md`.
 
-## Not Yet Implemented
+## Policy Differences
 
-- Byte-for-byte parity tests against upstream TypeScript fixtures.
-- Async ZIP read equivalent; Java currently exposes synchronous runtime APIs.
-- Release asset workflow and distribution policy.
-- Full upstream test mapping coverage.
+- Async ZIP read equivalent is intentionally not implemented in the core library; see `docs/java-public-api-surface.md`.
 
 ## Verification
 
@@ -26,4 +30,4 @@ Use:
 mvn test
 ```
 
-Last verified: `mvn clean package` passed on 2026-06-28 with 8 tests and a jar build.
+Last verified: `mvn package` passed on 2026-06-28 with 17 tests, a library jar, and a sources jar.
