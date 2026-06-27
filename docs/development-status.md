@@ -1,6 +1,6 @@
 # Development Status
 
-Initial Java setup is in progress.
+Initial Java setup is in place.
 
 ## Implemented
 
@@ -25,3 +25,5 @@ Use:
 ```bash
 mvn test
 ```
+
+Last verified: `mvn clean package` passed on 2026-06-28 with 8 tests and a jar build.
