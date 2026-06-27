@@ -60,6 +60,15 @@ distribution zip. `miku-ms-office-core-java` is a reusable core library without
 a CLI entrypoint; CLI packaging belongs to product-specific runtime
 repositories that depend on this core.
 
+## GitHub Actions
+
+The CI workflow runs Maven tests and package creation on pushes, pull requests,
+tags, and manual dispatch.
+
+The release workflow runs for `v*` tags or manual dispatch with a release tag.
+It requires the tag version, without the leading `v`, to match `pom.xml`, then
+uploads the library jar and sources jar to the GitHub Release.
+
 ## Repository Notes
 
 `workplace/` is for local scratch checkouts and generated verification material.
