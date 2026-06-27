@@ -30,3 +30,11 @@ The upstream `miku-ms-office-core` is a low-level package foundation, not a user
 
 影響:
 The initial `pom.xml` builds a Java 8 jar and runs JUnit tests. Release asset, distribution zip, and exact upstream parity workflows remain follow-up items after the Java API stabilizes.
+
+## 2026-06-28: Use the Node version as the primary parity target
+
+理由:
+The user wants the Java version to be "basically the same" as the Node version. That is the clearest working target for API shape, behavior, and parity checks while still keeping Java core/runtime boundaries intact.
+
+影響:
+When the Java and Node versions diverge, prefer adjusting the Java side to match the Node concepts and behavior unless that would move product semantics into the wrong layer.

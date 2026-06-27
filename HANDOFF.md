@@ -19,6 +19,7 @@ Keep it concise. Do not use this as a full work log or a replacement for `TODO.m
 
 - Repository `miku-ms-office-core-java` is on branch `devel-tiga0627xea`.
 - User wants the Java version of `miku-ms-office-core`.
+- Primary goal is to make the Java version match the Node version's structure and behavior as closely as practical.
 - Local upstream/sister repo `../miku-ms-office-core` was inspected on branch `devel-tiga0625vaj`.
 - Initial Java 8 Maven library structure has been added.
 - Implemented low-level ZIP, OPC path, relationship, content type, Office package, XML helper, and diagnostic classes under `src/main/java/jp/igapyon/mikumsofficecore`.
@@ -28,6 +29,7 @@ Keep it concise. Do not use this as a full work log or a replacement for `TODO.m
 ## Next Action
 
 - Review the initial Java API shape and decide whether to commit it.
+- Keep Node-version parity as the default tie-breaker for API and behavior decisions.
 - Add deeper parity tests against upstream fixtures after the API shape is accepted.
 
 ## Relevant Files
