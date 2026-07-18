@@ -17,6 +17,11 @@ Initial Java setup is in place.
 - ZIP reproducibility coverage for stored byte parity, deflated byte parity, UTF-8 flags, and roundtrip behavior.
 - DOCX-like and XLSX-like package shell proof-of-use tests that keep product-specific conversion semantics out of this core library.
 - Java public API surface snapshot in `docs/java-public-api-surface.md`.
+- Node/Java parity for XML 1.0 text sanitization, including supplementary
+  Unicode characters and invalid surrogate rejection.
+- Downstream Java consumer audit for the `0.6.0` sanitizer fix, including the
+  additional `miku-md2pptx-java` vendored-jar update target; see
+  `docs/xml-sanitizer-unicode-fix.md`.
 
 ## Policy Differences
 
@@ -30,4 +35,5 @@ Use:
 mvn test
 ```
 
-Last verified: `mvn package` passed on 2026-06-28 with 17 tests, a library jar, and a sources jar.
+Last verified: `mvn package` passed on 2026-07-18 with 18 tests, the `0.6.0`
+library jar, and the `0.6.0` sources jar.

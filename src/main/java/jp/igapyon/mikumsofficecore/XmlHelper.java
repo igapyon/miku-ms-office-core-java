@@ -27,13 +27,15 @@ public final class XmlHelper {
 
     public static String sanitizeXmlText(String value) {
         StringBuilder builder = new StringBuilder();
-        for (int index = 0; index < value.length(); index++) {
-            char ch = value.charAt(index);
-            if (ch == 0x09 || ch == 0x0a || ch == 0x0d
-                    || (ch >= 0x20 && ch <= 0xd7ff)
-                    || (ch >= 0xe000 && ch <= 0xfffd)) {
-                builder.append(ch);
+        for (int offset = 0; offset < value.length();) {
+            int codePoint = value.codePointAt(offset);
+            if (codePoint == 0x09 || codePoint == 0x0a || codePoint == 0x0d
+                    || (codePoint >= 0x20 && codePoint <= 0xd7ff)
+                    || (codePoint >= 0xe000 && codePoint <= 0xfffd)
+                    || (codePoint >= 0x10000 && codePoint <= 0x10ffff)) {
+                builder.appendCodePoint(codePoint);
             }
+            offset += Character.charCount(codePoint);
         }
         return builder.toString();
     }

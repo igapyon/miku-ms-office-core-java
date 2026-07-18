@@ -87,6 +87,7 @@ copied into this repository.
 - [docs/miku-soft-reference.md](docs/miku-soft-reference.md)
 - [docs/upstream-class-mapping.md](docs/upstream-class-mapping.md)
 - [docs/upstream-test-mapping.md](docs/upstream-test-mapping.md)
+- [docs/xml-sanitizer-unicode-fix.md](docs/xml-sanitizer-unicode-fix.md)
 - [TODO.md](TODO.md)
 
 ## License

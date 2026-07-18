@@ -97,6 +97,10 @@ getters, and value objects instead of mirroring TypeScript export keys exactly.
   - `parseXmlAttributes(String tag)`
   - `decodeXmlEntities(String value)`
 
+`sanitizeXmlText` follows the XML 1.0 `Char` production and matches the Node
+core behavior for supplementary Unicode code points, invalid controls,
+isolated UTF-16 surrogates, `U+FFFE`, and `U+FFFF`.
+
 ## ZIP Packages
 
 - `ZipCompressionMethod`
