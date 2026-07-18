@@ -4,7 +4,7 @@ Initial mapping from upstream tests to Java tests.
 
 | Upstream test | Java test |
 | --- | --- |
-| `tests/opc-helpers.test.js` | Covered by `OfficeCoreTest` OPC helper tests |
+| `tests/opc-helpers.test.js` | Covered by `OfficeCoreTest` OPC helper tests, including XML 1.0 supplementary character preservation, invalid control removal, isolated surrogate rejection, and boundary code points |
 | `tests/public-api-surface.test.js` | Covered by compile-time access to public Java classes and documented in `docs/java-public-api-surface.md`; Java does not mirror TypeScript export keys exactly |
 | `tests/zip-reproducibility.test.js` | Covered for stable stored ZIP byte parity, deflated ZIP byte parity, UTF-8 flags, and roundtrip behavior by `OfficeCoreTest`; Node async reader shape is documented as a Java policy difference |
 | `tests/read-side-proof-of-use.test.js` | Covered by `OfficeCoreTest#loadsPackagePartsContentTypesMediaAndResolvedRelationships` |

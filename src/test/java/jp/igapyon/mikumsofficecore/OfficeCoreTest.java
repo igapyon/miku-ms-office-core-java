@@ -317,7 +317,26 @@ class OfficeCoreTest {
     @Test
     void sanitizesXmlTextBeforeEscaping() {
         assertEquals("oktext", XmlHelper.sanitizeXmlText("ok\u0000text"));
+        assertEquals("😀 🐇 𠮷野家", XmlHelper.sanitizeXmlText("😀 🐇 𠮷野家"));
         assertEquals("a&lt;&amp;&gt;", XmlHelper.escapeXmlText("a\u0000<&>"));
+        assertEquals("😀 🐇 𠮷野家&lt;&amp;&gt;", XmlHelper.escapeXmlText("😀 🐇 𠮷野家<&>"));
+        assertEquals("😀 🐇 𠮷野家&quot;&apos;&amp;&lt;&gt;",
+                XmlHelper.escapeXmlAttribute("😀 🐇 𠮷野家\"'&<>"));
+    }
+
+    @Test
+    void keepsOnlyXml10CharacterRanges() {
+        String validBoundaries = "\uD7FF\uE000\uFFFD"
+                + new String(Character.toChars(0x10000))
+                + new String(Character.toChars(0x10ffff));
+        assertEquals(validBoundaries, XmlHelper.sanitizeXmlText(validBoundaries));
+        assertEquals("beforeafter", XmlHelper.sanitizeXmlText(
+                "before" + Character.toString((char) 0xd800) + "after"));
+        assertEquals("beforeafter", XmlHelper.sanitizeXmlText(
+                "before" + Character.toString((char) 0xdc00) + "after"));
+        assertEquals("beforeafter", XmlHelper.sanitizeXmlText(
+                "before" + Character.toString((char) 0xfffe)
+                        + Character.toString((char) 0xffff) + "after"));
     }
 
     @Test

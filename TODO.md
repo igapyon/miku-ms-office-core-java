@@ -38,6 +38,8 @@ Update this section while working. Do not rewrite unrelated TODO items.
 - [x] Decide and document the Java policy for Node async APIs such as `readZipPackageAsync` and `readOfficePackageAsync`.
 - [x] Add a Java public API surface snapshot or equivalent documentation so Node API changes can be compared against Java public classes and methods.
 - [x] Add Java proof-of-use tests for DOCX/XLSX package-building boundaries without introducing product-specific document conversion semantics into this core library.
+- [x] Review the Node `v0.6.0` XML sanitizer update against the Java implementation and record the downstream Java update targets.
+- [ ] After the human-owned Java `v0.6.0` release is published, update the vendored core jar in `miku-md2docx-java`, `miku-md2xlsx-java`, `miku-md2pptx-java`, and `miku-xlsx2md-java`; see `docs/xml-sanitizer-unicode-fix.md`.
 
 ### Blockers
 
